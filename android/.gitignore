@@ -2,6 +2,7 @@ gradle-wrapper.jar
 /.gradle
 /captures/
 /gradlew
+android/app/build/
 /gradlew.bat
 /local.properties
 GeneratedPluginRegistrant.java
