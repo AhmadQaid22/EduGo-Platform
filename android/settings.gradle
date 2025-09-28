@@ -1,0 +1,60 @@
+// 1. إدارة الإضافات (pluginManagement) - MUST be the first block
+
+pluginManagement {
+
+    
+
+    // إدراج وحدة بناء Flutter
+    includeBuild("${flutterSdkPath}/packages/flutter_tools/gradle")
+
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+        // مسار Flutter repo لإضافات Gradle
+        maven {
+            url "file://${flutterSdkPath}/out/host_debug/gradle/repo"
+        }
+    }
+}
+
+// 2. تعريف الإضافات (Plugins)
+plugins {
+    id "dev.flutter.flutter-gradle-plugin" apply false
+    id "com.android.application" version "8.3.0" apply false
+    id "org.jetbrains.kotlin.android" version "1.9.22" apply false
+}
+
+// 3. إدارة حل التبعيات (Dependencies)
+// هنا لا نحتاج لإعادة تعريف المتغيرات، لأننا قمنا بتعريفها في الخطوة 1 وهي تقع قبل هذه الكتلة.
+// نستخدم نفس Logic Flutter Path لضمان إمكانية الوصول.
+dependencyResolutionManagement {
+
+    // نستخدم نفس طريقة الوصول إلى local.properties هنا أيضاً
+    def localProperties = new Properties()
+    def localPropertiesFile = new File(settingsDir, 'local.properties')
+    if (localPropertiesFile.exists()) {
+        localPropertiesFile.withReader('UTF-8') { reader ->
+            localProperties.load(reader)
+        }
+    }
+    def flutterSdkPath = localProperties.getProperty('flutter.sdk')
+    if (flutterSdkPath == null) {
+        flutterSdkPath = System.getenv("FLUTTER_ROOT")
+    }
+
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        // مسار Flutter repo للتبعيات/المكتبات
+        maven {
+            url "file://${flutterSdkPath}/out/host_debug/gradle/repo"
+        }
+    }
+}
+
+// 4. تعريف وحدات المشروع
+include(":app")
+include(":android_module:app")
+project(":android_module:app").projectDir = file("../android_module/app")
