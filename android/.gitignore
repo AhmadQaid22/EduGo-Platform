@@ -1,5 +1,8 @@
 gradle-wrapper.jar
 /.gradle
+android/.gradle/
+android_module/.gradle/
+android/java_pid*.hprof
 /captures/
 /gradlew
 android/app/build/
