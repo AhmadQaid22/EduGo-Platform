@@ -1,17 +1,48 @@
+# ======================== Flutter/Dart =========================
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+/build/
+.vscode/launch.json
+
+# ========================= Android/Gradle =========================
+# الملفات الأساسية والذاكرة المؤقتة لـ Gradle
+.gradle
 gradle-wrapper.jar
-/.gradle
-android/.gradle/
-android_module/.gradle/
-android/java_pid*.hprof
-/captures/
 /gradlew
-android/app/build/
 /gradlew.bat
 /local.properties
-GeneratedPluginRegistrant.java
+android/local.properties 
+android/.gradle/
+android_module/.gradle/
 
-# Remember to never publicly share your keystore.
-# See https://flutter.dev/to/reference-keystore
+# ملفات البناء المؤقتة ومخرجاتها
+android/app/build/
+android/app/captures/ 
+android/build/
+android_module/app/build/
+android_module/build/
+
+# ملفات الذاكرة والمشاكل الكبيرة (317 MB)
+*.hprof
+android/java_pid*.hprof
+/captures/
+
+# ========================== iOS/Xcode ===========================
+# ملفات البناء المؤقتة لـ iOS
+ios/Runner.xcworkspace/
+ios/.symlinks/
+ios/.generated/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/App.framework
+ios/Flutter/Flutter.framework
+
+# =========================== الأمان (Security) ============================
+# الملفات التي تحتوي على مفاتيح التوقيع (Signing Keys)
+# لا تشارك هذه الملفات أبداً!
 key.properties
 **/*.keystore
 **/*.jks
+**/*.p12
